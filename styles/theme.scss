@@ -1,0 +1,310 @@
+/*-- scss:defaults --*/
+
+// Teal Folio theme: fonts, colours, navbar.
+// Layered on top of Bootstrap "cosmo" (see _quarto.yml).
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+// ---- Palette ----
+$tf-bg:          #FCFBF8;  // page background
+$tf-surface:     #F1F2EE;  // subtle panels
+$tf-ink:         #1B1E1F;  // main text, strong rules
+$tf-muted:       #5F6563;  // grey subtext
+$tf-rule:        #E2E3DE;  // light dividers
+$tf-nav-line:    #D6D8D3;  // line under navbar
+$tf-accent:      #1D6A6C;  // deep teal
+$tf-accent-soft: #E1EEEC;  // chips, highlighted rows
+$tf-accent-2:    #9A3F2C;  // brick red, used sparingly
+$tf-amber:       #B7832A;  // "limitation" callouts
+$tf-code-bg:     #F4F5F2;  // code cells
+
+// ---- Fonts ----
+$tf-sans:  "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$tf-serif: "Source Serif 4", Georgia, serif;
+$tf-mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+// ---- Bootstrap / Quarto mappings ----
+$body-bg:    $tf-bg;
+$body-color: $tf-ink;
+$primary:    $tf-accent;
+$secondary:  $tf-muted;
+$text-muted: $tf-muted;
+$border-color: $tf-rule;
+
+$link-color: $tf-accent;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$font-family-sans-serif: $tf-sans;
+$font-family-monospace:  $tf-mono;
+$headings-font-family:   $tf-serif;
+$headings-font-weight:   700;
+$headings-color:         $tf-ink;
+$line-height-base:       1.6;
+
+$code-color:    $tf-accent-2;  // inline code
+$code-block-bg: $tf-code-bg;
+
+$navbar-bg: $tf-bg;
+$navbar-fg: $tf-ink;
+$navbar-hl: $tf-accent;
+
+$footer-bg: $tf-bg;
+$footer-fg: $tf-muted;
+
+$callout-color-note:      $tf-accent;
+$callout-color-tip:       $tf-accent;
+$callout-color-warning:   $tf-amber;
+$callout-color-important: $tf-accent-2;
+
+
+/*-- scss:rules --*/
+
+// Tokens for custom components added later (hero, timeline, notebook pages).
+:root {
+  --bg: #{$tf-bg};
+  --surface: #{$tf-surface};
+  --ink: #{$tf-ink};
+  --muted: #{$tf-muted};
+  --rule: #{$tf-rule};
+  --accent: #{$tf-accent};
+  --accent-soft: #{$tf-accent-soft};
+  --accent-2: #{$tf-accent-2};
+  --code-bg: #{$tf-code-bg};
+  --sans: #{$tf-sans};
+  --serif: #{$tf-serif};
+  --mono: #{$tf-mono};
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+}
+
+// ---- Navbar ----
+#quarto-header .navbar {
+  background: rgba($tf-bg, 0.88);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid $tf-nav-line;
+  box-shadow: none;
+  padding: 0;
+
+  .navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 64px;
+    min-height: 64px;
+  }
+
+  .navbar-title {
+    font-family: $tf-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: $tf-ink;
+
+    em { color: $tf-accent; }
+  }
+
+  .navbar-nav {
+    gap: 30px;
+  }
+
+  .nav-link {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: $tf-ink;
+    padding: 4px 0;
+
+    &:hover { color: $tf-accent; }
+
+    &.active {
+      color: $tf-accent;
+      box-shadow: 0 2px 0 $tf-accent;
+    }
+  }
+}
+
+// ---- Home page (index.qmd, body class "home") ----
+.home main.content {
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-top: 0;
+  padding-inline: 64px;
+}
+
+.home #title-block-header { display: none; }  // page has no title block
+
+// Hero: photo left, text right, both top-aligned
+.hero {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 80px;
+  align-items: start;
+  padding: 40px 0 20px;
+
+  p { margin: 0; }
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-bottom: 4px solid $tf-accent;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $tf-accent;
+  line-height: 1;            // so its top lines up with the photo's top edge
+  margin-bottom: 14px;
+}
+
+h1.hero-name {
+  font-family: $tf-sans;
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.intro {
+  font-family: $tf-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-top: 24px;
+
+  em { color: $tf-accent; }
+}
+
+.bio {
+  color: $tf-muted;
+  font-size: 16.5px;
+  margin-top: 14px;
+}
+
+.hero-links {
+  margin-top: 26px;
+  font-size: 14.5px;
+  font-weight: 500;
+
+  p { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+
+  a {
+    color: $tf-ink;
+    border-bottom: 1.5px solid $tf-accent;
+    padding-bottom: 2px;
+    text-decoration: none;
+  }
+
+  a.btn-resume {
+    background: $tf-accent;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 18px;
+
+    &:hover { background: darken($tf-accent, 6%); }
+  }
+}
+
+// Work experience | Education: two columns
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 72px;
+  border-top: 2px solid $tf-ink;
+
+  > .cv-column { padding: 26px 48px 0 0; }
+  > .cv-column + .cv-column { padding: 26px 0 0 48px; border-left: 1px solid $tf-rule; }
+
+  h2 {
+    font-size: 34px;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.entry {
+  margin-bottom: 26px;
+
+  p { margin: 0; font-size: 14.5px; }
+  p + p { margin-top: 6px; }
+}
+
+.entry-date { display: block; font-size: 13px; font-weight: 600; color: $tf-accent; }
+.entry-org  { display: block; font-family: $tf-serif; font-size: 18px; font-weight: 700; line-height: 1.3; margin-top: 3px; }
+.entry-role { display: block; font-size: 14px; color: $tf-muted; }
+
+.chip {
+  display: inline-block;
+  margin: 4px 2px 0 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  background: $tf-accent-soft;
+  color: $tf-accent;
+}
+
+// Certifications list under Education
+.certs {
+  > p {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $tf-muted;
+    margin-bottom: 4px;
+  }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14.5px;
+    padding: 9px 0;
+    border-bottom: 1px solid $tf-rule;
+
+    &:last-child { border-bottom: 0; }
+  }
+
+  .year { color: $tf-accent; font-weight: 600; font-size: 13.5px; }
+}
+
+// ---- Mobile ----
+@media (max-width: 900px) {
+  #quarto-header .navbar {
+    .navbar-container { padding: 14px 16px; min-height: 0; }
+    .navbar-title { font-size: 21px; }
+    .navbar-nav { gap: 10px; padding-top: 10px; }
+    .nav-link.active { box-shadow: none; }
+  }
+
+  .home main.content { padding-inline: 16px; }
+
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+  .hero-photo { max-width: 300px; }
+  h1.hero-name { font-size: 42px; }
+  .intro { font-size: 20px; }
+  .hero-links p { gap: 14px; }
+
+  .split { grid-template-columns: 1fr; }
+  .split > .cv-column,
+  .split > .cv-column + .cv-column { padding: 24px 0 0; border-left: 0; }
+}

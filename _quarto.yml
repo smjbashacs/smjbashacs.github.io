@@ -5,17 +5,21 @@ project:
 website:
   title: "Shaik M. Jani Basha"
   navbar:
+    title: "Shaik M. *Jani Basha*"
     right:
-      - about.qmd
-      - icon: robot
+      - text: Home
+        href: index.qmd
+      - text: Projects
         href: projects.qmd
-        text: AI/ML Projects
+      - text: Writing
+        href: writing.qmd
+      - text: CV
+        href: cv.qmd
+      - text: Contact
+        href: contact.qmd
+
 format:
   html:
     theme:
       - cosmo
-      - brand
-    css: styles.css
-
-
-
+      - styles/theme.scss

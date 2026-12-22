@@ -1,14 +1,102 @@
 ---
-title: "Shaik M. Jani Basha"
-listing:
-  contents: posts
-  sort: "date desc"
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
+pagetitle: "Shaik M. Jani Basha"
+image: profile.jpg
 page-layout: full
-title-block-banner: true
+body-classes: home
+anchor-sections: false
 ---
 
+<!-- Layout and styling: see the "Home page" section of styles/theme.scss -->
 
+:::: hero
+![](profile.jpg){.hero-photo fig-alt="Shaik M. Jani Basha"}
+
+::: hero-text
+[AI Engineer · MBA Candidate]{.eyebrow}
+
+# Shaik M.<br>Jani Basha {.hero-name}
+
+::: intro
+I build technology that people actually use, and I'm now learning *how organisations decide what's worth building.*
+:::
+
+::: bio
+I'm a technology professional with more than seven and a half years of industry experience and two years as an entrepreneur, across digital transformation, AI adoption, QA automation and product delivery. I hold an M.Tech from IIT Gandhinagar and am now doing my MBA at IIM Ahmedabad. This site holds my notebooks, technical write-ups and notes from the journey.
+:::
+
+::: hero-links
+[LinkedIn](https://linkedin.com) [GitHub](https://github.com/smjbashacs) [Resume ↓](cv.qmd){.btn-resume}
+:::
+:::
+::::
+
+::::: split
+:::: cv-column
+## Work experience
+
+::: entry
+[Jul 2021 – Dec 2023]{.entry-date}
+[Morgan Stanley]{.entry-org}
+[Manager, Software Engineering · Bengaluru]{.entry-role}
+
+Led a global engineering team delivering software and automation for business-critical platforms.
+
+[Team lead]{.chip} [Software engineering]{.chip} [DevOps]{.chip}
+:::
+
+::: entry
+[Sep 2018 – Jul 2019]{.entry-date}
+[NCR Corporation]{.entry-org}
+[PS Quality Engineer 2 · Hyderabad]{.entry-role}
+
+Owned quality engineering for client deployments of retail and banking products.
+
+[QA]{.chip} [Automation]{.chip}
+:::
+
+::: entry
+[May 2014 – Sep 2018]{.entry-date}
+[Infosys Limited]{.entry-org}
+[SDET, QA Automation · Hyderabad]{.entry-role}
+
+Built test-automation frameworks and CI pipelines for enterprise clients.
+
+[Selenium]{.chip} [Java]{.chip} [CI/CD]{.chip}
+:::
+::::
+
+:::: cv-column
+## Education
+
+::: entry
+[2026 – 2027]{.entry-date}
+[IIM Ahmedabad]{.entry-org}
+[Master of Business Administration (MBA)]{.entry-role}
+
+Full-time programme, Gujarat.
+:::
+
+::: entry
+[2019 – 2021]{.entry-date}
+[IIT Gandhinagar]{.entry-org}
+[M.Tech, Computer Science & Engineering]{.entry-role}
+
+Published research in AI.
+:::
+
+::: entry
+[2010 – 2014]{.entry-date}
+[RVR & JC College of Engineering]{.entry-org}
+[B.Tech, Computer Science & Engineering]{.entry-role}
+
+Andhra Pradesh.
+:::
+
+::: certs
+Certifications & honours
+
+- Deep Learning Specialisation [2021]{.year}
+- AWS Certified ML – Specialty [2022]{.year}
+:::
+::::
+:::::
